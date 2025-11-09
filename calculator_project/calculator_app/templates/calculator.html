@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basic Calculator</title>
+</head>
+<body>
+    <center>
+    <h2>Basic Calculator</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="num1" placeholder="First number" required><br><br>
+        <input type="text" name="num2" placeholder="Second number" required><br><br>
+        <select name="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+            <option value="**">**<option>
+            <option value="//">//<option>
+        </select><br><br>
+        <input type="submit" value="Calculate"><br><br>
+    </form>
+
+    {% if result != '' %}
+        <h3>Result: {{ result }}</h3>
+    {% endif %}
+    </center>
+</body>
+</html>
